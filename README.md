@@ -13,6 +13,21 @@ python -m pip install -e .
 python -m Scripts
 ```
 
+Les dépendances sont verrouillées dans `requirements.txt` à partir de
+`pyproject.toml`. Pour reproduire l'environnement de la CI :
+
+```powershell
+python -m pip install pip-tools
+pip-sync requirements.txt
+```
+
+Après une modification des dépendances de `pyproject.toml`, régénérer le
+verrou avec :
+
+```powershell
+pip-compile --output-file requirements.txt pyproject.toml
+```
+
 Le lancement direct reste compatible :
 
 ```powershell
