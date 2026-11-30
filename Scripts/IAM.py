@@ -94,6 +94,70 @@ def get_memories():
     return _MEMOIRES_MODULE
 
 
+def rounded_rectangle_points(x1, y1, x2, y2, radius):
+    radius = min(max(radius, 0), (x2 - x1) / 2, (y2 - y1) / 2)
+    points = []
+    for center_x, center_y, start_angle in (
+        (x2 - radius, y1 + radius, -90),
+        (x2 - radius, y2 - radius, 0),
+        (x1 + radius, y2 - radius, 90),
+        (x1 + radius, y1 + radius, 180),
+    ):
+        for step in range(7):
+            angle = start_angle + step * 15
+            points.extend((
+                center_x + radius * cos(radians(angle)),
+                center_y + radius * sin(radians(angle)),
+            ))
+    return points
+
+
+class RoundedFrame(tk.Frame):
+    """Cadre avec fond arrondi dessiné sur un canevas."""
+
+    def __init__(self, master, padding, radius=18):
+        self._radius = radius
+        self._surface = COLORS.get("surface", "#38251B")
+        parent_background = COLORS.get("frame", "#281A13")
+        super().__init__(
+            master,
+            background=parent_background,
+            borderwidth=0,
+            highlightthickness=0,
+        )
+        self._canvas = tk.Canvas(
+            self,
+            background=parent_background,
+            borderwidth=0,
+            highlightthickness=0,
+        )
+        self._canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        self._shape = self._canvas.create_polygon(
+            0, 0, 0, 0,
+            fill=self._surface,
+            outline="",
+            smooth=True,
+            splinesteps=12,
+        )
+        self.content = ttk.Frame(self, style="Card.TFrame", padding=padding)
+        self.content.pack(
+            fill=tk.BOTH,
+            expand=True,
+            padx=radius // 2,
+            pady=radius // 2,
+        )
+        self.bind("<Configure>", self._redraw_surface)
+
+    def _redraw_surface(self, _event):
+        width = self.winfo_width()
+        height = self.winfo_height()
+        if width <= 2 or height <= 2:
+            return
+        radius = min(self._radius, (min(width, height) - 2) / 2)
+        points = rounded_rectangle_points(1, 1, width - 1, height - 1, radius)
+        self._canvas.coords(self._shape, *points)
+
+
 class RoundedButton(tk.Canvas):
     """Bouton arrondi avec contour dégradé dessiné sur un canevas."""
 
@@ -108,9 +172,10 @@ class RoundedButton(tk.Canvas):
         self._hover_background = hover_background
         self._foreground = foreground
         self._outline_colors = COLORS.get(
-            "button_outline", ("#FFFFFF", "#DCCBFF", "#85818F")
+            "button_outline",
+            ("#FFFDF8", "#FFE0BE", "#F2A96D", "#C96F43", "#75432F"),
         )
-        self._disabled_outline = COLORS.get("button_outline_disabled", "#514B5B")
+        self._disabled_outline = COLORS.get("button_outline_disabled", "#D7BDAA")
         self._disabled = state == tk.DISABLED
         self._hovered = False
         width = self._font.measure(text) + 42
@@ -143,19 +208,9 @@ class RoundedButton(tk.Canvas):
     def _draw_rounded_shape(self, width, height):
         inset = 2
         radius = (height - inset * 2) / 2
-        points = []
-        for center_x, center_y, start_angle in (
-            (width - inset - radius, inset + radius, -90),
-            (width - inset - radius, height - inset - radius, 0),
-            (inset + radius, height - inset - radius, 90),
-            (inset + radius, inset + radius, 180),
-        ):
-            for step in range(7):
-                angle = start_angle + step * 15
-                points.extend((
-                    center_x + radius * cos(radians(angle)),
-                    center_y + radius * sin(radians(angle)),
-                ))
+        points = rounded_rectangle_points(
+            inset, inset, width - inset, height - inset, radius
+        )
         return self.create_polygon(
             points, smooth=True, splinesteps=12, outline="", tags="button"
         )
@@ -213,7 +268,7 @@ class RoundedButton(tk.Canvas):
     def _update_appearance(self):
         fill = self._background
         if self._disabled:
-            fill = "#555555"
+            fill = COLORS.get("button_disabled", "#645044")
         elif self._hovered:
             fill = self._hover_background
         self.itemconfigure(self._shape, fill=fill)
@@ -482,26 +537,6 @@ class MemoryManager:
 
 
 # ============================================================================
-# GESTION SYSTÈME
-# ============================================================================
-
-class SystemMonitor:
-    """Surveille l'utilisation du CPU et de la RAM"""
-    
-    @staticmethod
-    def get_status():
-        """Récupère l'utilisation actuelle du CPU et de la RAM"""
-        try:
-            ram = psutil.virtual_memory()
-            cpu_usage = psutil.cpu_percent(interval=1)
-            ram_usage_percent = ram.percent
-            ram_used_gb = round(ram.used / 1e9, 2)
-            return f"CPU: {cpu_usage}% | RAM: {ram_usage_percent}% ({ram_used_gb} Go)"
-        except Exception as e:
-            return f"Erreur: {e}"
-
-
-# ============================================================================
 # SYNTHÈSE VOCALE
 # ============================================================================
 
@@ -525,7 +560,6 @@ class VoiceSynthesizer:
         if self.engine is None:
             return
         try:
-            self._init_engine()
             self.engine.say(str(text))
             self.engine.runAndWait()
         except Exception as e:
@@ -563,9 +597,7 @@ class IAMGUI:
         # Initialisation des managers
         self.model_manager = ModelManager()
         self.memory_manager = MemoryManager()
-        self.voice = VoiceSynthesizer()
-        self.system_monitor = SystemMonitor()
-        
+
         # Variables
         self.is_training = False
         self.model_loaded = False
@@ -578,17 +610,17 @@ class IAMGUI:
         self.load_model()
     
     def configure_style(self):
-        """Configure le thème sombre violet de l'interface."""
+        """Configure le thème sombre aux accents chauds."""
         style = ttk.Style()
         style.theme_use('clam')
 
-        bg_color = COLORS.get('bg', '#09070F')
-        frame_color = COLORS.get('frame', '#110E19')
-        surface_color = COLORS.get('surface', '#171320')
-        input_color = COLORS.get('input', '#0D0B13')
-        text_color = COLORS.get('text', '#F2EEF9')
-        muted_color = COLORS.get('muted', '#A69FB5')
-        accent_color = COLORS.get('accent', '#DCCBFF')
+        bg_color = COLORS.get('bg', '#17110E')
+        frame_color = COLORS.get('frame', '#211814')
+        surface_color = COLORS.get('surface', '#2A1E18')
+        input_color = COLORS.get('input', '#18120F')
+        text_color = COLORS.get('text', '#FFF9F3')
+        muted_color = COLORS.get('muted', '#E1D2C5')
+        accent_color = COLORS.get('accent', '#F2A96D')
 
         self.root.configure(bg=bg_color)
 
@@ -599,39 +631,39 @@ class IAMGUI:
             'Header.TLabel',
             background=surface_color,
             foreground=text_color,
-            font=GUI_SETTINGS.get('heading_font', ('Bahnschrift', 22, 'bold')),
+            font=GUI_SETTINGS.get('heading_font', ('Georgia', 22, 'bold')),
         )
         style.configure(
             'Eyebrow.TLabel',
             background=surface_color,
             foreground=accent_color,
-            font=('Cascadia Code', 9, 'bold'),
+            font=('Segoe UI', 9, 'bold'),
         )
         style.configure(
             'Muted.TLabel',
             background=surface_color,
             foreground=muted_color,
-            font=GUI_SETTINGS.get('font', ('Cascadia Code', 10)),
+            font=GUI_SETTINGS.get('font', ('Segoe UI', 10)),
         )
         style.configure(
             'Status.TLabel',
             background=surface_color,
             foreground=accent_color,
-            font=('Cascadia Code', 10, 'bold'),
+            font=('Segoe UI', 10, 'bold'),
             padding=(10, 8),
         )
         style.configure(
             'System.TLabel',
             background=surface_color,
             foreground=muted_color,
-            font=('Cascadia Code', 9),
+            font=('Segoe UI', 9),
             padding=(10, 8),
         )
         style.configure(
             'TEntry',
             fieldbackground=input_color,
             foreground=text_color,
-            bordercolor=COLORS.get('muted', '#A69FB5'),
+            bordercolor=COLORS.get('muted', '#E1D2C5'),
             lightcolor=surface_color,
             darkcolor=surface_color,
             padding=(10, 8),
@@ -658,11 +690,11 @@ class IAMGUI:
             parent,
             text=text,
             command=command,
-            font=GUI_SETTINGS.get('button_font', ('Bahnschrift', 10, 'bold')),
-            parent_background=COLORS.get('surface', '#171320'),
-            background=background or COLORS.get('button', '#171320'),
-            hover_background=COLORS.get('button_hover', '#211A2D'),
-            foreground=foreground or COLORS.get('text', '#F2EEF9'),
+            font=GUI_SETTINGS.get('button_font', ('Segoe UI', 10, 'bold')),
+            parent_background=COLORS.get('surface', '#2A1E18'),
+            background=background or COLORS.get('button', '#3A281F'),
+            hover_background=COLORS.get('button_hover', '#52382B'),
+            foreground=foreground or COLORS.get('text', '#FFF9F3'),
             state=state,
             height=42,
         )
@@ -673,8 +705,9 @@ class IAMGUI:
         self.main_frame.pack(fill=tk.BOTH, expand=True)
         main_frame = self.main_frame
 
-        hero_frame = ttk.Frame(main_frame, style='Card.TFrame', padding=(18, 14))
-        hero_frame.pack(fill=tk.X, pady=(0, 12))
+        hero_card = RoundedFrame(main_frame, padding=(18, 14))
+        hero_card.pack(fill=tk.X, pady=(0, 12))
+        hero_frame = hero_card.content
         ttk.Label(
             hero_frame,
             text="IAM  /  NEURAL SYSTEM",
@@ -691,8 +724,9 @@ class IAMGUI:
             style='Muted.TLabel',
         ).pack(anchor=tk.W, pady=(2, 0))
 
-        control_frame = ttk.Frame(main_frame, style='Card.TFrame', padding=(14, 12))
-        control_frame.pack(fill=tk.X, pady=(0, 12))
+        control_card = RoundedFrame(main_frame, padding=(14, 12))
+        control_card.pack(fill=tk.X, pady=(0, 12))
+        control_frame = control_card.content
         ttk.Label(
             control_frame, text="COMMANDES DU MODÈLE", style='Eyebrow.TLabel'
         ).pack(anchor=tk.W, padx=4, pady=(0, 8))
@@ -740,8 +774,9 @@ class IAMGUI:
         )
         self.secondary_buttons = (self.test_button, self.load_button)
 
-        status_frame = ttk.Frame(main_frame, style='Card.TFrame', padding=(8, 4))
-        status_frame.pack(fill=tk.X, pady=(0, 12))
+        status_card = RoundedFrame(main_frame, padding=(8, 4))
+        status_card.pack(fill=tk.X, pady=(0, 12))
+        status_frame = status_card.content
         self.status_label = ttk.Label(
             status_frame, text="STATUT  /  PRÊT", style='Status.TLabel', anchor=tk.W
         )
@@ -754,8 +789,9 @@ class IAMGUI:
         )
         self.system_label.pack(side=tk.RIGHT)
 
-        dialogue_frame = ttk.Frame(main_frame, style='Card.TFrame', padding=12)
-        dialogue_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
+        dialogue_card = RoundedFrame(main_frame, padding=12)
+        dialogue_card.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
+        dialogue_frame = dialogue_card.content
 
         self.chat_display = scrolledtext.ScrolledText(
             dialogue_frame,
@@ -763,34 +799,34 @@ class IAMGUI:
             height=1,
             wrap=tk.WORD,
             state=tk.DISABLED,
-            font=GUI_SETTINGS.get('chat_font', ('Cascadia Code', 10)),
-            fg=COLORS.get('text', '#F2EEF9'),
-            insertbackground=COLORS.get('accent', '#DCCBFF'),
-            selectbackground=COLORS.get('accent', '#DCCBFF'),
-            selectforeground=COLORS.get('bg', '#09070F'),
+            font=GUI_SETTINGS.get('chat_font', ('Georgia', 11)),
+            fg=COLORS.get('text', '#FFF9F3'),
+            insertbackground=COLORS.get('accent', '#F2A96D'),
+            selectbackground=COLORS.get('accent', '#F2A96D'),
+            selectforeground=COLORS.get('bg', '#17110E'),
             padx=14,
             pady=10,
-            bg=COLORS.get('input', '#0D0B13'),
+            bg=COLORS.get('input', '#18120F'),
             relief=tk.FLAT,
             borderwidth=0,
             highlightthickness=1,
-            highlightbackground=COLORS.get('frame', '#110E19'),
-            highlightcolor=COLORS.get('accent', '#DCCBFF'),
+            highlightbackground=COLORS.get('frame', '#211814'),
+            highlightcolor=COLORS.get('accent', '#F2A96D'),
         )
-        chat_font_family = GUI_SETTINGS.get('chat_font', ('Cascadia Code', 10))[0]
+        chat_font_family = GUI_SETTINGS.get('chat_font', ('Georgia', 11))[0]
         self.chat_display.tag_configure(
             'sender_user',
-            foreground=COLORS.get('chat_user', '#DCCBFF'),
+            foreground=COLORS.get('chat_user', '#FFD0A5'),
             font=(chat_font_family, 10, 'bold'),
         )
         self.chat_display.tag_configure(
             'sender_assistant',
-            foreground=COLORS.get('accent', '#DCCBFF'),
+            foreground=COLORS.get('accent', '#F2A96D'),
             font=(chat_font_family, 10, 'bold'),
         )
         self.chat_display.tag_configure(
             'sender_system',
-            foreground=COLORS.get('chat_system', '#A69FB5'),
+            foreground=COLORS.get('chat_system', '#E1D2C5'),
             font=(chat_font_family, 10, 'bold'),
         )
         self.chat_display.pack(fill=tk.BOTH, expand=True, side=tk.TOP)
@@ -798,7 +834,10 @@ class IAMGUI:
         input_frame = ttk.Frame(dialogue_frame, style='Card.TFrame')
         input_frame.pack(fill=tk.X, pady=(10, 0))
 
-        self.user_input = ttk.Entry(input_frame, font=GUI_SETTINGS.get('font'))
+        self.user_input = ttk.Entry(
+            input_frame,
+            font=GUI_SETTINGS.get('font', ('Segoe UI', 10)),
+        )
         self.user_input.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))
         self.user_input.bind("<Return>", lambda e: self.send_message())
 
@@ -809,8 +848,9 @@ class IAMGUI:
         )
         self.send_button.pack(side=tk.LEFT)
 
-        validation_frame = ttk.Frame(main_frame, style='Card.TFrame', padding=(10, 8))
-        validation_frame.pack(fill=tk.X, pady=(0, 10))
+        validation_card = RoundedFrame(main_frame, padding=(10, 8))
+        validation_card.pack(fill=tk.X, pady=(0, 10))
+        validation_frame = validation_card.content
         self.feedback_label = ttk.Label(
             validation_frame, text="FEEDBACK / APPRENTISSAGE", style='Eyebrow.TLabel'
         )
@@ -818,8 +858,8 @@ class IAMGUI:
             validation_frame,
             text="Valider la réponse ✓",
             command=self.validate_response,
-            background=COLORS.get('button', '#171320'),
-            foreground=COLORS.get('validate', '#DCCBFF'),
+            background=COLORS.get('button', '#3A281F'),
+            foreground=COLORS.get('validate', '#FFD19B'),
         )
         self.validate_button.pack(side=tk.LEFT, padx=5)
 
@@ -827,20 +867,20 @@ class IAMGUI:
             validation_frame,
             text="Corriger la réponse ✕",
             command=self.correct_response,
-            background=COLORS.get('button', '#171320'),
-            foreground=COLORS.get('correct', '#B6AEC5'),
+            background=COLORS.get('button', '#3A281F'),
+            foreground=COLORS.get('correct', '#E5A087'),
         )
         self.correct_button.pack(side=tk.LEFT, padx=5)
 
-        self.correction_frame = ttk.Frame(
-            main_frame, style='Card.TFrame', padding=(10, 8)
-        )
+        self.correction_frame = RoundedFrame(main_frame, padding=(10, 8))
         self.correction_label = ttk.Label(
-            self.correction_frame, text="CORRECTION", style='Eyebrow.TLabel'
+            self.correction_frame.content,
+            text="CORRECTION",
+            style='Eyebrow.TLabel',
         )
-        self.correction_entry = ttk.Entry(self.correction_frame, width=24)
+        self.correction_entry = ttk.Entry(self.correction_frame.content, width=24)
         self.correction_ok_button = self.create_rounded_button(
-            self.correction_frame,
+            self.correction_frame.content,
             text="OK",
             command=self.save_correction,
         )
@@ -1101,8 +1141,10 @@ class IAMGUI:
         self.last_answer = answer
         
         # Lire la réponse à voix haute
+        self.voice = VoiceSynthesizer()
         self.voice._init_engine()
         self.voice.say(answer)
+        del(self.voice)
     
     def display_message(self, sender, message):
         """Affiche un message dans la zone de chat"""
@@ -1182,9 +1224,7 @@ class IAMGUI:
     
     def update_system_status(self):
         """Met à jour l'affichage du statut système"""
-        status = self.system_monitor.get_status()
-        self.system_label.config(text=status)
-        self.root.after(5000, self.update_system_status)
+        self.root.after(50, self.update_system_status)
 
 
 # ============================================================================

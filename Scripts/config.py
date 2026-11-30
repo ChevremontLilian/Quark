@@ -53,30 +53,37 @@ GUI_SETTINGS = {
     "title": "IAM // Neural Interface",
     "geometry": "1120x1000",
     "min_size": (112, 100),
-    "font": ("Cascadia Code", 10),
-    "chat_font": ("Cascadia Code", 10),
-    "heading_font": ("Bahnschrift", 22, "bold"),
-    "button_font": ("Bahnschrift", 10, "bold")
+    "font": ("Segoe UI", 10),
+    "chat_font": ("Georgia", 11),
+    "heading_font": ("Georgia", 22, "bold"),
+    "button_font": ("Segoe UI", 10, "bold")
 }
 
 # Couleurs
 COLORS = {
-    "bg": "#09070F",
-    "frame": "#110E19",
-    "surface": "#171320",
-    "input": "#0D0B13",
-    "text": "#F2EEF9",
-    "muted": "#A69FB5",
-    "accent": "#DCCBFF",
-    "accent_hover": "#E8DDFF",
-    "button": "#171320",
-    "button_hover": "#211A2D",
-    "button_outline": ("#FFFFFF", "#DCCBFF", "#85818F"),
-    "button_outline_disabled": "#514B5B",
-    "validate": "#DCCBFF",
-    "correct": "#B6AEC5",
-    "chat_user": "#DCCBFF",
-    "chat_assistant": "#F2EEF9",
-    "chat_system": "#A69FB5"
+    "bg": "#17110E",
+    "frame": "#281A13",
+    "surface": "#38251B",
+    "input": "#21160F",
+    "text": "#FFF9F3",
+    "muted": "#E1D2C5",
+    "accent": "#F2A96D",
+    "accent_hover": "#FFD0A5",
+    "button": "#4A2D20",
+    "button_hover": "#68402D",
+    "button_disabled": "#645044",
+    "button_outline": (
+        "#68402D",
+        "#68402D",
+        "#68402D",
+        "#68402D",
+        "#68402D",
+    ),
+    "button_outline_disabled": "#D7BDAA",
+    "validate": "#FFD19B",
+    "correct": "#E5A087",
+    "chat_user": "#FFD0A5",
+    "chat_assistant": "#FFF9F3",
+    "chat_system": "#E1D2C5"
 }
 
