@@ -16578,3 +16578,7 @@ Q: je vais bien merci R: Heureuse de le savoir !
 Q: Quelle est la capitale de l'Italie ? R: La capitale de l'Italie est Rome.
 Q: Rien ne t'en fais pas R: D'accord ! Si tu as besoin d'aide, surtout n'hésites pas !
 Q: salut R: Salut utilisateur ! Comment vas-tu ?
+Q: salut R: Salut utilisateur ! que puis-je faire ?
+Q: Tu vas bien ? R: Je ne peux pas exactement vous dire puisque je ne sais pas vraiment comment je vais. Mais je penses pouvoir vous dire que je vais bien !
+Q: 2+2 R: 2+2 fait 4
+Q: 2+2 R: 2+2 = 4

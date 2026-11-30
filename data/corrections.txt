@@ -181,3 +181,7 @@ L'orientation professionnelle est une étape cruciale dans la vie académique et
 2026-11-30 20:52:05 - Q: Quelle est la capitale de l'Italie ? R: La capitale de l'Italie est Rome.
 2026-11-30 20:58:01 - Q: Rien ne t'en fais pas R: D'accord ! Si tu as besoin d'aide, surtout n'hésites pas !
 2026-11-30 21:20:02 - Q: salut R: Salut utilisateur ! Comment vas-tu ?
+2026-11-30 21:38:13 - Q: salut R: Salut utilisateur ! que puis-je faire ?
+2026-11-30 21:40:22 - Q: Tu vas bien ? R: Je ne peux pas exactement vous dire puisque je ne sais pas vraiment comment je vais. Mais je penses pouvoir vous dire que je vais bien !
+2026-11-30 21:40:50 - Q: 2+2 R: 2+2 fait 4
+2026-11-30 21:41:15 - Q: 2+2 R: 2+2 = 4
