@@ -522,3 +522,84 @@ Returning 710 (CUDA_ERROR_ASSERT) from cuStreamSynchronize
 2026-11-26 17:01:47,644 - INFO - Ajout au corpus: Q: Comment désactiver une interface via la cli d'un routeur Cisco ? R: Il suffit de vous placer dans sur l'interface que vous voulez désactiver exemple: ``` router>enable \n router#conf t \n router(config)#interface G0/0 \n router(config-if)#shutdown```
 2026-11-26 17:05:34,611 - INFO - Ajout au corpus: Q: QUel est la capital de la france R: J'en déduis que vous me demandez la capitale de la France, la capitale de la France est Paris.
 2026-11-26 17:06:04,332 - INFO - Ajout au corpus: Q: Qui a écrit Roméo et Juliette R: William Shakespear.
+2026-11-30 20:03:06,623 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:03:06,624 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:04:01,432 - INFO - Ajout au corpus: Q: salut ! R: Sonjour ! que puis-je faire pour toi aujourd'hui ?
+2026-11-30 20:11:21,756 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:11:21,756 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:11:58,029 - INFO - Ajout au corpus: Q: comment tu vas ? R: Je vais bien merci !
+2026-11-30 20:12:31,259 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:12:31,259 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:13:25,568 - INFO - Ajout au corpus: Q: salut quark ! R: Salut utilisateur, comment vas-tu ?
+2026-11-30 20:14:06,546 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! Que puis-je faire pour t'aider ?
+2026-11-30 20:14:44,901 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! que puis-je faire ?
+2026-11-30 20:15:29,139 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:15:29,139 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:15:40,106 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+2026-11-30 20:16:17,899 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:16:17,899 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:16:31,923 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+2026-11-30 20:19:49,507 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:19:49,507 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:24:13,558 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:24:13,559 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:25:11,276 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:25:11,276 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:25:44,901 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:25:44,901 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:27:00,742 - INFO - Ajout au corpus: Q: Salut R: Salut utilisateur ! que puis-je faire pour vous aider aujourd'hui ?
+2026-11-30 20:28:24,545 - INFO - Ajout au corpus: Q: Salut R: Salut utilisateur comment vas-tu ?
+2026-11-30 20:28:45,002 - INFO - Ajout au corpus: Q: je vais bien merci R: bien !
+2026-11-30 20:32:33,388 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:32:33,389 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:33:14,414 - INFO - Ajout au corpus: Q: salut R: Salut je suis Quark ton agent IA.
+2026-11-30 20:34:10,887 - INFO - Ajout au corpus: Q: je vais bien merci R: Je suis heureuse de l'apprendre !
+2026-11-30 20:36:04,124 - INFO - Ajout au corpus: Q: salut R: Salut, comment vas-tu utilisateur ?
+2026-11-30 20:36:12,119 - INFO - Ajout au corpus: Q: salut R: Bonjour !
+2026-11-30 20:36:50,246 - INFO - Ajout au corpus: Q: je suis heureux de le savoir R: C'est gentil merci !
+2026-11-30 20:39:12,692 - INFO - Ajout au corpus: Q: est-ce que c'est moral de mentir à quelqu'un ? R: Mentir n'est en soit pas mauvais tant que le mensonge ne fait de mal à personne et vous protège. Mais le mensonge ne se justifie que si c'est votre seule solution. Vous n'y perdrais jamais à dire la vérité.
+2026-11-30 20:40:01,718 - INFO - Ajout au corpus: Q: Comment t'appelle-tu ? R: Je m'appelle Quark !
+2026-11-30 20:42:14,734 - INFO - Ajout au corpus: Q: Qui est-tu Quark ? R: Je suis une agente IA, mais en soit je ne me connais peu, je n'ai pas vraiment la capacité de le savoir. Mais j'aimerais beaucoup le savoir pour pouvoir vous répondre correctement.
+2026-11-30 20:43:51,393 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:43:51,394 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:44:09,912 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! que puis-je faire ?
+2026-11-30 20:45:32,877 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:45:32,877 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:46:14,737 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:46:14,738 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:48:17,557 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:48:17,558 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:50:25,712 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:50:25,712 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:51:07,804 - INFO - Ajout au corpus: Q: je vais bien merci R: Heureuse de le savoir !
+2026-11-30 20:52:05,788 - INFO - Ajout au corpus: Q: Quelle est la capitale de l'Italie ? R: La capitale de l'Italie est Rome.
+2026-11-30 20:54:00,909 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:54:00,910 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:54:51,365 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 20:54:51,366 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 20:58:01,173 - INFO - Ajout au corpus: Q: Rien ne t'en fais pas R: D'accord ! Si tu as besoin d'aide, surtout n'hésites pas !
+2026-11-30 21:00:26,943 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:00:26,944 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:03:16,560 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:03:16,560 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:06:58,158 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:06:58,158 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:13:09,383 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:13:09,384 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:14:06,174 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:14:06,174 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:15:10,308 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:15:10,309 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:16:23,996 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:16:23,996 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:16:59,487 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:16:59,488 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:17:34,080 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:17:34,080 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:17:54,234 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:17:54,235 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:18:32,117 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:18:32,118 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:19:06,921 - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Users\\chevr\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-11-30 21:19:06,921 - INFO - Using writeable comtypes cache directory: 'C:\Users\chevr\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\comtypes\gen'
+2026-11-30 21:20:02,466 - INFO - Ajout au corpus: Q: salut R: Salut utilisateur ! Comment vas-tu ?

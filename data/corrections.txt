@@ -158,3 +158,26 @@ L'orientation professionnelle est une étape cruciale dans la vie académique et
 2026-11-26 17:01:47 - Q: Comment désactiver une interface via la cli d'un routeur Cisco ? R: Il suffit de vous placer dans sur l'interface que vous voulez désactiver exemple: ``` router>enable \n router#conf t \n router(config)#interface G0/0 \n router(config-if)#shutdown```
 2026-11-26 17:05:34 - Q: QUel est la capital de la france R: J'en déduis que vous me demandez la capitale de la France, la capitale de la France est Paris.
 2026-11-26 17:06:04 - Q: Qui a écrit Roméo et Juliette R: William Shakespear.
+2026-11-30 20:04:01 - Q: salut ! R: Sonjour ! que puis-je faire pour toi aujourd'hui ?
+2026-11-30 20:11:58 - Q: comment tu vas ? R: Je vais bien merci !
+2026-11-30 20:13:25 - Q: salut quark ! R: Salut utilisateur, comment vas-tu ?
+2026-11-30 20:14:06 - Q: salut R: Salut utilisateur ! Que puis-je faire pour t'aider ?
+2026-11-30 20:14:44 - Q: salut R: Salut utilisateur ! que puis-je faire ?
+2026-11-30 20:15:40 - Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+2026-11-30 20:16:31 - Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+2026-11-30 20:27:00 - Q: Salut R: Salut utilisateur ! que puis-je faire pour vous aider aujourd'hui ?
+2026-11-30 20:28:24 - Q: Salut R: Salut utilisateur comment vas-tu ?
+2026-11-30 20:28:45 - Q: je vais bien merci R: bien !
+2026-11-30 20:33:14 - Q: salut R: Salut je suis Quark ton agent IA.
+2026-11-30 20:34:10 - Q: je vais bien merci R: Je suis heureuse de l'apprendre !
+2026-11-30 20:36:04 - Q: salut R: Salut, comment vas-tu utilisateur ?
+2026-11-30 20:36:12 - Q: salut R: Bonjour !
+2026-11-30 20:36:50 - Q: je suis heureux de le savoir R: C'est gentil merci !
+2026-11-30 20:39:12 - Q: est-ce que c'est moral de mentir à quelqu'un ? R: Mentir n'est en soit pas mauvais tant que le mensonge ne fait de mal à personne et vous protège. Mais le mensonge ne se justifie que si c'est votre seule solution. Vous n'y perdrais jamais à dire la vérité.
+2026-11-30 20:40:01 - Q: Comment t'appelle-tu ? R: Je m'appelle Quark !
+2026-11-30 20:42:14 - Q: Qui est-tu Quark ? R: Je suis une agente IA, mais en soit je ne me connais peu, je n'ai pas vraiment la capacité de le savoir. Mais j'aimerais beaucoup le savoir pour pouvoir vous répondre correctement.
+2026-11-30 20:44:09 - Q: salut R: Salut utilisateur ! que puis-je faire ?
+2026-11-30 20:51:07 - Q: je vais bien merci R: Heureuse de le savoir !
+2026-11-30 20:52:05 - Q: Quelle est la capitale de l'Italie ? R: La capitale de l'Italie est Rome.
+2026-11-30 20:58:01 - Q: Rien ne t'en fais pas R: D'accord ! Si tu as besoin d'aide, surtout n'hésites pas !
+2026-11-30 21:20:02 - Q: salut R: Salut utilisateur ! Comment vas-tu ?

@@ -16555,3 +16555,26 @@ Q: Qui a écrit Roméo et Juliette ? R: Le célèbre William Shakespear !
 Q: Comment désactiver une interface via la cli d'un routeur Cisco ? R: Il suffit de vous placer dans sur l'interface que vous voulez désactiver exemple: ``` router>enable \n router#conf t \n router(config)#interface G0/0 \n router(config-if)#shutdown```
 Q: QUel est la capital de la france R: J'en déduis que vous me demandez la capitale de la France, la capitale de la France est Paris.
 Q: Qui a écrit Roméo et Juliette R: William Shakespear.
+Q: salut ! R: Sonjour ! que puis-je faire pour toi aujourd'hui ?
+Q: comment tu vas ? R: Je vais bien merci !
+Q: salut quark ! R: Salut utilisateur, comment vas-tu ?
+Q: salut R: Salut utilisateur ! Que puis-je faire pour t'aider ?
+Q: salut R: Salut utilisateur ! que puis-je faire ?
+Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+Q: salut R: Salut utilisateur ! que puis-je faire pour toi ?
+Q: Salut R: Salut utilisateur ! que puis-je faire pour vous aider aujourd'hui ?
+Q: Salut R: Salut utilisateur comment vas-tu ?
+Q: je vais bien merci R: bien !
+Q: salut R: Salut je suis Quark ton agent IA.
+Q: je vais bien merci R: Je suis heureuse de l'apprendre !
+Q: salut R: Salut, comment vas-tu utilisateur ?
+Q: salut R: Bonjour !
+Q: je suis heureux de le savoir R: C'est gentil merci !
+Q: est-ce que c'est moral de mentir à quelqu'un ? R: Mentir n'est en soit pas mauvais tant que le mensonge ne fait de mal à personne et vous protège. Mais le mensonge ne se justifie que si c'est votre seule solution. Vous n'y perdrais jamais à dire la vérité.
+Q: Comment t'appelle-tu ? R: Je m'appelle Quark !
+Q: Qui est-tu Quark ? R: Je suis une agente IA, mais en soit je ne me connais peu, je n'ai pas vraiment la capacité de le savoir. Mais j'aimerais beaucoup le savoir pour pouvoir vous répondre correctement.
+Q: salut R: Salut utilisateur ! que puis-je faire ?
+Q: je vais bien merci R: Heureuse de le savoir !
+Q: Quelle est la capitale de l'Italie ? R: La capitale de l'Italie est Rome.
+Q: Rien ne t'en fais pas R: D'accord ! Si tu as besoin d'aide, surtout n'hésites pas !
+Q: salut R: Salut utilisateur ! Comment vas-tu ?
